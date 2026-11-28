@@ -1,0 +1,97 @@
+/* QA flashcards — shared Anki Styling. Paste as-is, not a <style> tag. */
+.card, .card.nightMode, .nightMode .card {
+  margin: 0;
+  padding: 20px;
+  background: #101010;
+  color: #EAE7EF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+  color-scheme: dark;
+  box-sizing: border-box;
+}
+.qa-shell {
+  --qa-bg: #19191F;
+  --qa-surface: #27252D;
+  --qa-purple: #B19AEE;
+  --qa-gold: #E7BE80;
+  --qa-green: #92CDB0;
+  --qa-text: #EAE7EF;
+  --qa-muted: #AAA2B3;
+  --qa-border: #383441;
+  box-sizing: border-box;
+  width: 100%; max-width: 685px; margin: 0 auto;
+  padding: 14px;
+  border: 1px solid var(--qa-border); border-radius: 18px;
+  background: var(--qa-bg); color: var(--qa-text);
+  text-align: left; overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+.qa-shell *, .qa-shell *::before, .qa-shell *::after { box-sizing: border-box; }
+.qa-shell h1, .qa-shell p { margin: 0; }
+.qa-shell svg { vertical-align: middle; }
+.qa-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.qa-header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.qa-brand-icon, .qa-language-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.qa-brand-icon { width: 33px; height: 33px; background: #31283F; color: var(--qa-purple); border-radius: 11px; }
+.qa-header-text { flex: 1; min-width: 0; line-height: 1.3; }
+.qa-module { font-size: 12px; text-transform: uppercase; font-weight: 500; color: #E0D9E9; }
+.qa-subcategory { font-size: 11px; color: var(--qa-muted); }
+.qa-rule { height: 1px; margin-top: 10px; background: #35313F; position: relative; }
+.qa-rule::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 28%; background: var(--qa-purple); }
+/* Front A: compact, centered, with generous breathing room. */
+.qa-front-content { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 45px 12px 46px; min-height: 245px; }
+.qa-eyebrow { color: var(--qa-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .02em; }
+.qa-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.qa-title-centered { justify-content: center; flex-wrap: wrap; }
+.qa-shell .qa-term, .qa-shell .qa-application-question { color: var(--qa-purple); font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: .005em; min-width: 0; }
+.qa-accent { width: 29px; height: 2px; background: #8B70BE; margin: 0 auto 2px; }
+.qa-question { font-size: 15px; color: var(--qa-text); }
+.qa-instruction { color: #C6C1CC; font-size: 13px; }
+/* Front B: question and scenario. Never inject term or audio. */
+.qa-application-content { padding: 31px 10px 35px; gap: 13px; }
+.qa-application-content .qa-application-question { font-size: 21px; }
+.qa-scenario { width: 100%; text-align: left; margin: 0; }
+/* Both backs */
+.qa-back-content { padding-top: 19px; }
+.qa-back .qa-title-row { flex-wrap: wrap; }
+.qa-translation { margin-top: 3px; color: var(--qa-muted); font-size: 13px; }
+.qa-concept { border-left: 3px solid var(--qa-purple); border-radius: 2px; padding-left: 11px; margin: 15px 0 12px; }
+.qa-label { display: flex; align-items: center; gap: 7px; font-size: 11px; line-height: 1.35; font-weight: 500; letter-spacing: .015em; margin-bottom: 6px; }
+.qa-concept-label { color: var(--qa-purple); }
+.qa-example-label { color: var(--qa-gold); }
+.qa-english-label { color: var(--qa-green); }
+.qa-copy { font-size: 15px; line-height: 1.5; }
+.qa-example { padding: 13px; border-radius: 11px; background: var(--qa-surface); }
+.qa-example .qa-icon, .qa-technical .qa-icon { width: 14px; height: 14px; }
+.qa-technical { margin-top: 14px; padding: 12px; background: #222129; border-radius: 8px; }
+.qa-technical .qa-copy { font-size: 13px; }
+.qa-simple { display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid #35313F; margin-top: 15px; padding-top: 13px; padding-bottom: 3px; }
+.qa-language-icon { width: 29px; height: 29px; border-radius: 8px; background: #24382F; color: var(--qa-green); }
+.qa-language-icon .qa-icon { width: 14px; height: 14px; }
+.qa-simple-content { min-width: 0; flex: 1; }
+.qa-simple .qa-label { margin-bottom: 4px; }
+.qa-simple .qa-copy { color: #C3DED0; font-size: 13px; }
+/* Native Anki replay controls; the field stores [sound:filename.mp3]. */
+.qa-audio { display: inline-flex; align-items: center; flex: 0 0 auto; color: var(--qa-purple); }
+.qa-audio .replay-button, .qa-audio .soundLink { display: inline-flex; align-items: center; justify-content: center; margin: 0; width: 32px; height: 32px; border: 1px solid #494058; border-radius: 50%; background: #27232F; color: var(--qa-purple); text-decoration: none; }
+.qa-audio .replay-button svg, .qa-audio .soundLink svg { width: 22px; height: 22px; }
+.qa-audio .replay-button svg circle, .qa-audio .soundLink svg circle { fill: transparent; stroke: none; }
+.qa-audio .replay-button svg path, .qa-audio .soundLink svg path { fill: var(--qa-purple); stroke: var(--qa-purple); }
+.qa-audio-pending { width: 32px; height: 32px; justify-content: center; border: 1px solid #494058; border-radius: 50%; background: #27232F; color: var(--qa-purple); opacity: .48; cursor: default; }
+.qa-audio-pending svg { width: 22px; height: 22px; }
+.qa-audio a:focus-visible { outline: 2px solid var(--qa-purple); outline-offset: 3px; }
+/* Content fields may contain legitimate formatting, e.g. status codes. */
+.qa-shell code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: inherit; }
+.qa-shell img { max-width: 100%; height: auto; }
+.qa-shell a { color: var(--qa-purple); }
+@media (max-width: 480px) {
+  .card, .card.nightMode, .nightMode .card { padding: 10px; }
+  .qa-shell { padding: 12px; border-radius: 15px; }
+  .qa-front-content { min-height: 230px; padding: 35px 4px 40px; }
+  .qa-application-content { padding: 25px 0 28px; }
+  .qa-shell .qa-term, .qa-shell .qa-application-question { font-size: 20px; }
+  .qa-example { padding: 11px; }
+  .qa-copy { font-size: 14px; }
+}

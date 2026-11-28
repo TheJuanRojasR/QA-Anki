@@ -1,0 +1,56 @@
+{
+  "note_type": {
+    "name": "QA — English (Concept & Application)",
+    "model_id": 2059400128,
+    "sort_field": "Term",
+    "fields": [
+      "ConceptID",
+      "Module",
+      "ApplicationModule",
+      "Subcategory",
+      "Category",
+      "Term",
+      "ConceptQuestion",
+      "CoreConcept",
+      "Example",
+      "ExampleHighlights",
+      "ApplicationQuestion",
+      "Scenario",
+      "ScenarioHighlights",
+      "Explanation",
+      "TechnicalDefinition",
+      "KeyTakeaway",
+      "Audio",
+      "Priority"
+    ],
+    "templates": [
+      {
+        "name": "Conceptual understanding",
+        "front": "01_concept_front.html",
+        "back": "02_concept_back.html"
+      },
+      {
+        "name": "Practical application",
+        "front": "03_application_front.html",
+        "back": "04_application_back.html"
+      }
+    ]
+  },
+  "template_files": {
+    "css": "05_shared_styling.css"
+  },
+  "deck": {
+    "id": 2059400129,
+    "name": "QA EN"
+  },
+  "tags": {
+    "base": "qa-en",
+    "tag_fields": ["priority_tag", "module_tag"]
+  },
+  "parser": "qa_en_tsv",
+  "auto_resolve_images": false,
+  "media_fields": ["Audio"],
+  "data_source": "decks/qa_en/notes.tsv",
+  "media_dir": "decks/qa_en/assets",
+  "output": "qa_en.apkg"
+}

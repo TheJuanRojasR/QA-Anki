@@ -1,0 +1,24 @@
+<!-- Anki: Card B — Front Template. No Term or Audio on this side. -->
+{{#Scenario}}
+<article class="qa-shell qa-front qa-application-card" lang="en">
+  <header class="qa-header">
+    <span class="qa-brand-icon"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+    <div class="qa-header-text">
+      <div class="qa-module">{{ApplicationModule}}</div>
+      <div class="qa-subcategory">Practical application</div>
+    </div>
+
+  </header>
+  <div class="qa-rule" aria-hidden="true"></div>
+  <main class="qa-front-content qa-application-content">
+    <div class="qa-eyebrow">IDENTIFY THE CONCEPT</div>
+    <h1 class="qa-application-question">{{ApplicationQuestion}}</h1>
+    <div class="qa-accent" aria-hidden="true"></div>
+    <section class="qa-example qa-scenario">
+      <div class="qa-label qa-example-label"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 .8-1 1.5-1 2h-6c0-.5 0-1.2-1-2z"/></svg> PRACTICAL SCENARIO</div>
+      <div class="qa-copy">{{Scenario}}</div>{{#ScenarioHighlights}}<div class="qa-chips">{{ScenarioHighlights}}</div>{{/ScenarioHighlights}}
+    </section>
+    <p class="qa-instruction">Identify the correct term.</p>
+  </main>
+</article>
+{{/Scenario}}

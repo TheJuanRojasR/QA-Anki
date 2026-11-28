@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA-Anki — Preview</title>
+  <style>
+    :root {
+      --bg: #101010;
+      --surface: #19191F;
+      --panel: #27252D;
+      --purple: #B19AEE;
+      --gold: #E7BE80;
+      --green: #92CDB0;
+      --text: #EAE7EF;
+      --muted: #AAA2B3;
+      --border: #383441;
+      --deep: #31283F;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .page {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 20px 56px;
+    }
+    header { margin-bottom: 28px; }
+    h1 {
+      margin: 0 0 8px;
+      color: var(--purple);
+      font-size: 38px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.2; }
+    p { margin: 0 0 12px; }
+    a { color: var(--purple); }
+    .tagline { color: var(--text); font-size: 18px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0 32px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card.en { border-top: 3px solid var(--purple); }
+    .card.es { border-top: 3px solid var(--gold); }
+    .card h2 { color: var(--text); }
+    .card.en h2 { color: var(--purple); }
+    .card.es h2 { color: var(--gold); }
+    .card .meta { margin-bottom: 18px; }
+    .thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+    .button:hover { border-color: var(--purple); }
+    .preview { background: var(--deep); color: var(--purple); border-color: #494058; }
+    .downloads {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .downloads h2 { color: var(--text); }
+    .downloads p { display: flex; flex-wrap: wrap; gap: 10px; }
+    .download { background: var(--panel); }
+    .download.en { border-color: rgba(146, 205, 176, 0.55); }
+    .download.es { border-color: rgba(231, 190, 128, 0.55); }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #35313F;
+    }
+    footer p:last-child { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      .page { padding: 32px 14px 42px; }
+      h1 { font-size: 30px; }
+      .tagline { font-size: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>QA-Anki</h1>
+      <p class="tagline">256 QA concepts · 512 cards per edition · English &amp; Spanish</p>
+      <p class="meta">Browser previews of the card design. These are not the Anki templates; download the <code>.apkg</code> files to study.</p>
+    </header>
+
+    <section class="grid" aria-label="Card previews">
+      <article class="card en">
+        <img class="thumb" src="screenshots/preview-en.png" alt="English card preview">
+        <h2>QA EN</h2>
+        <p class="meta">English edition · 18 fields · no audio</p>
+        <a class="button preview" href="preview-en.html">Open English preview</a>
+      </article>
+      <article class="card es">
+        <img class="thumb" src="screenshots/preview-es.png" alt="Vista previa de la tarjeta en español">
+        <h2>QA Español</h2>
+        <p class="meta">Edición en español · 16 campos · 256 audios</p>
+        <a class="button preview" href="preview-es.html">Abrir vista previa en español</a>
+      </article>
+    </section>
+
+    <section class="downloads" aria-label="Downloads">
+      <h2>Download / Descargar</h2>
+      <p>
+        <a class="button download en" href="https://github.com/TheJuanRojasR/QA-Anki/releases/latest/download/qa_en.apkg">Download English .apkg</a>
+        <a class="button download es" href="https://github.com/TheJuanRojasR/QA-Anki/releases/latest/download/qa_spa.apkg">Descargar español .apkg</a>
+      </p>
+    </section>
+
+    <footer>
+      <p><a href="https://github.com/TheJuanRojasR/QA-Anki">Source and documentation on GitHub</a></p>
+      <p class="meta">Unofficial study material. Not affiliated with ISTQB. ISTQB® is a registered trademark.</p>
+    </footer>
+  </main>
+</body>
+</html>

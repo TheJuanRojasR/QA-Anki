@@ -1,0 +1,58 @@
+{
+  "note_type": {
+    "name": "QA — Concept & Application",
+    "model_id": 2059400126,
+    "sort_field": "Term",
+    "fields": [
+      "ConceptID",
+      "Module",
+      "Subcategory",
+      "Category",
+      "Term",
+      "Translation",
+      "ConceptQuestion",
+      "DefinitionES",
+      "Example",
+      "ApplicationQuestion",
+      "Scenario",
+      "Explanation",
+      "TechnicalEnglish",
+      "SimpleEnglish",
+      "Audio",
+      "Priority"
+    ],
+    "templates": [
+      {
+        "name": "A — Comprensión conceptual",
+        "front": "01_concept_front.html",
+        "back": "02_concept_back.html"
+      },
+      {
+        "name": "B — Aplicación práctica",
+        "front": "03_application_front.html",
+        "back": "04_application_back.html"
+      }
+    ]
+  },
+  "template_files": {
+    "css": "05_shared_styling.css"
+  },
+  "deck": {
+    "id": 2059400127,
+    "name": "QA Español"
+  },
+  "tags": {
+    "base": "qa-spa",
+    "tag_fields": ["priority_tag", "module_tag"]
+  },
+  "parser": "qa_flashcards_md",
+  "auto_resolve_images": false,
+  "auto_audio": {
+    "id_field": "ConceptID",
+    "filename": "{id}.mp3"
+  },
+  "media_fields": ["Audio"],
+  "data_source": "decks/qa_spa/QA_Flashcards_256_conceptos_512_tarjetas.md",
+  "media_dir": "decks/qa_spa/assets",
+  "output": "qa_spa.apkg"
+}

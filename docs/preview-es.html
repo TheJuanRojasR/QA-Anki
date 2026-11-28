@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QA Flashcards — Vista previa</title><style>/* QA flashcards — shared Anki Styling. Paste as-is, not a <style> tag. */
+.card, .card.nightMode, .nightMode .card {
+  margin: 0;
+  padding: 20px;
+  background: #101010;
+  color: #EAE7EF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+  color-scheme: dark;
+  box-sizing: border-box;
+}
+.qa-shell {
+  --qa-bg: #19191F;
+  --qa-surface: #27252D;
+  --qa-purple: #B19AEE;
+  --qa-gold: #E7BE80;
+  --qa-green: #92CDB0;
+  --qa-text: #EAE7EF;
+  --qa-muted: #AAA2B3;
+  --qa-border: #383441;
+  box-sizing: border-box;
+  width: 100%; max-width: 685px; margin: 0 auto;
+  padding: 14px;
+  border: 1px solid var(--qa-border); border-radius: 18px;
+  background: var(--qa-bg); color: var(--qa-text);
+  text-align: left; overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+.qa-shell *, .qa-shell *::before, .qa-shell *::after { box-sizing: border-box; }
+.qa-shell h1, .qa-shell p { margin: 0; }
+.qa-shell svg { vertical-align: middle; }
+.qa-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.qa-header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.qa-brand-icon, .qa-language-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.qa-brand-icon { width: 33px; height: 33px; background: #31283F; color: var(--qa-purple); border-radius: 11px; }
+.qa-header-text { flex: 1; min-width: 0; line-height: 1.3; }
+.qa-module { font-size: 12px; text-transform: uppercase; font-weight: 500; color: #E0D9E9; }
+.qa-subcategory { font-size: 11px; color: var(--qa-muted); }
+.qa-rule { height: 1px; margin-top: 10px; background: #35313F; position: relative; }
+.qa-rule::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 28%; background: var(--qa-purple); }
+/* Front A: compact, centered, with generous breathing room. */
+.qa-front-content { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 45px 12px 46px; min-height: 245px; }
+.qa-eyebrow { color: var(--qa-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .02em; }
+.qa-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.qa-title-centered { justify-content: center; flex-wrap: wrap; }
+.qa-shell .qa-term, .qa-shell .qa-application-question { color: var(--qa-purple); font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: .005em; min-width: 0; }
+.qa-accent { width: 29px; height: 2px; background: #8B70BE; margin: 0 auto 2px; }
+.qa-question { font-size: 15px; color: var(--qa-text); }
+.qa-instruction { color: #C6C1CC; font-size: 13px; }
+/* Front B: question and scenario. Never inject term or audio. */
+.qa-application-content { padding: 31px 10px 35px; gap: 13px; }
+.qa-application-content .qa-application-question { font-size: 21px; }
+.qa-scenario { width: 100%; text-align: left; margin: 0; }
+/* Both backs */
+.qa-back-content { padding-top: 19px; }
+.qa-back .qa-title-row { flex-wrap: wrap; }
+.qa-translation { margin-top: 3px; color: var(--qa-muted); font-size: 13px; }
+.qa-concept { border-left: 3px solid var(--qa-purple); border-radius: 2px; padding-left: 11px; margin: 15px 0 12px; }
+.qa-label { display: flex; align-items: center; gap: 7px; font-size: 11px; line-height: 1.35; font-weight: 500; letter-spacing: .015em; margin-bottom: 6px; }
+.qa-concept-label { color: var(--qa-purple); }
+.qa-example-label { color: var(--qa-gold); }
+.qa-english-label { color: var(--qa-green); }
+.qa-copy { font-size: 15px; line-height: 1.5; }
+.qa-example { padding: 13px; border-radius: 11px; background: var(--qa-surface); }
+.qa-example .qa-icon, .qa-technical .qa-icon { width: 14px; height: 14px; }
+.qa-technical { margin-top: 14px; padding: 12px; background: #222129; border-radius: 8px; }
+.qa-technical .qa-copy { font-size: 13px; }
+.qa-simple { display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid #35313F; margin-top: 15px; padding-top: 13px; padding-bottom: 3px; }
+.qa-language-icon { width: 29px; height: 29px; border-radius: 8px; background: #24382F; color: var(--qa-green); }
+.qa-language-icon .qa-icon { width: 14px; height: 14px; }
+.qa-simple-content { min-width: 0; flex: 1; }
+.qa-simple .qa-label { margin-bottom: 4px; }
+.qa-simple .qa-copy { color: #C3DED0; font-size: 13px; }
+/* Native Anki replay controls; the field stores [sound:filename.mp3]. */
+.qa-audio { display: inline-flex; align-items: center; flex: 0 0 auto; color: var(--qa-purple); }
+.qa-audio .replay-button, .qa-audio .soundLink { display: inline-flex; align-items: center; justify-content: center; margin: 0; width: 32px; height: 32px; border: 1px solid #494058; border-radius: 50%; background: #27232F; color: var(--qa-purple); text-decoration: none; }
+.qa-audio .replay-button svg, .qa-audio .soundLink svg { width: 22px; height: 22px; }
+.qa-audio .replay-button svg circle, .qa-audio .soundLink svg circle { fill: transparent; stroke: none; }
+.qa-audio .replay-button svg path, .qa-audio .soundLink svg path { fill: var(--qa-purple); stroke: var(--qa-purple); }
+.qa-audio-pending { width: 32px; height: 32px; justify-content: center; border: 1px solid #494058; border-radius: 50%; background: #27232F; color: var(--qa-purple); opacity: .48; cursor: default; }
+.qa-audio-pending svg { width: 22px; height: 22px; }
+.qa-audio a:focus-visible { outline: 2px solid var(--qa-purple); outline-offset: 3px; }
+/* Content fields may contain legitimate formatting, e.g. status codes. */
+.qa-shell code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: inherit; }
+.qa-shell img { max-width: 100%; height: auto; }
+.qa-shell a { color: var(--qa-purple); }
+@media (max-width: 480px) {
+  .card, .card.nightMode, .nightMode .card { padding: 10px; }
+  .qa-shell { padding: 12px; border-radius: 15px; }
+  .qa-front-content { min-height: 230px; padding: 35px 4px 40px; }
+  .qa-application-content { padding: 25px 0 28px; }
+  .qa-shell .qa-term, .qa-shell .qa-application-question { font-size: 20px; }
+  .qa-example { padding: 11px; }
+  .qa-copy { font-size: 14px; }
+}
+
+.preview-controls {max-width:685px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.preview-controls button,.preview-reveal {font:inherit;font-size:13px;color:#D2CDD8;background:#222126;border:1px solid #39343F;border-radius:20px;padding:7px 14px;cursor:pointer;}
+.preview-controls button[aria-pressed="true"] {background:#31283F;border-color:#B19AEE;color:#EAE7EF;}
+.preview-reveal {display:block;width:calc(100% - 28px);margin:0 auto 14px;background:transparent;}
+.preview-reveal:focus-visible,.preview-controls button:focus-visible {outline:2px solid #B19AEE;}
+.preview-panel[hidden] {display:none;}.preview-note {max-width:685px;margin:12px auto;color:#AAA2B3;font-size:12px;text-align:center;}
+</style></head><body class="card"><nav class="preview-controls" aria-label="Tipos de tarjeta"><button id="typeA" aria-pressed="true" onclick="changeType('A')">Comprensión</button><button id="typeB" aria-pressed="false" onclick="changeType('B')">Aplicación práctica</button><button id="sideF" aria-pressed="true" onclick="changeSide('F')">Anverso</button><button id="sideB" aria-pressed="false" onclick="changeSide('B')">Reverso</button></nav><div class="preview-panel" id="AF"><!-- Anki: Card A — Front Template. Paste the entire file. -->
+
+<article class="qa-shell qa-front qa-concept-card" lang="es">
+  <header class="qa-header">
+    <span class="qa-brand-icon"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+    <div class="qa-header-text">
+      <div class="qa-module">Test Design and Coverage</div>
+      <div class="qa-subcategory">Black-box testing</div>
+    </div>
+
+  </header>
+  <div class="qa-rule" aria-hidden="true"></div>
+  <main class="qa-front-content">
+    <div class="qa-eyebrow">TEST TECHNIQUE / CONCEPT</div>
+    <div class="qa-title-row qa-title-centered"><h1 class="qa-term" lang="en">Use Case Testing</h1><span class="qa-audio qa-audio-pending" role="img" aria-label="Pronunciación aún no disponible" title="Audio pendiente de añadir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5v13l10-6.5z" fill="currentColor"/></svg></span></div>
+    <div class="qa-accent" aria-hidden="true"></div>
+    <div class="qa-question">¿En qué consiste este enfoque de prueba?</div>
+    <p class="qa-instruction">Explícalo con tus propias palabras.</p>
+  </main>
+<button class="preview-reveal" onclick="changeSide('B')">Mostrar respuesta →</button></article>
+
+</div><div class="preview-panel" id="AB" hidden><!-- Anki: Card A — Back Template. No FrontSide: clean independent answer. -->
+<article class="qa-shell qa-back qa-concept-card" lang="es">
+  <header class="qa-header">
+    <span class="qa-brand-icon"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+    <div class="qa-header-text">
+      <div class="qa-module">Test Design and Coverage</div>
+      <div class="qa-subcategory">Black-box testing</div>
+    </div>
+
+  </header>
+  <div class="qa-rule" aria-hidden="true"></div>
+  <main class="qa-back-content">
+    <div class="qa-title-row"><h1 class="qa-term" lang="en">Use Case Testing</h1><span class="qa-audio qa-audio-pending" role="img" aria-label="Pronunciación aún no disponible" title="Audio pendiente de añadir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5v13l10-6.5z" fill="currentColor"/></svg></span></div>
+    <div class="qa-translation">Pruebas de casos de uso</div>
+    <section class="qa-concept">
+      <div class="qa-label qa-concept-label">CONCEPTO</div>
+      <div class="qa-copy">Técnica de caja negra que deriva pruebas de los flujos de interacción entre actores y sistema descritos en casos de uso.</div>
+    </section>
+    <section class="qa-example">
+      <div class="qa-label qa-example-label"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 .8-1 1.5-1 2h-6c0-.5 0-1.2-1-2z"/></svg> EJEMPLO PRÁCTICO</div>
+      <div class="qa-copy">Probar una compra exitosa, rechazada y cancelada.</div>
+    </section>
+    
+    <section class="qa-technical">
+      <div class="qa-label qa-concept-label"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M3 5c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2z"/></svg> TECHNICAL ENGLISH</div>
+      <div class="qa-copy" lang="en">A black-box technique deriving tests from interaction flows described in use cases.</div>
+    </section>
+    
+    
+    <section class="qa-simple">
+      <span class="qa-language-icon"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11M8 3v2M5 8c1 4 4 7 8 9M12 5c0 5-4 10-9 12M14 21l4-11 4 11m-7-3h6"/></svg></span>
+      <div class="qa-simple-content">
+        <div class="qa-label qa-english-label">SIMPLE ENGLISH</div>
+        <div class="qa-copy" lang="en">Testing different paths in a use case.</div>
+      </div>
+    </section>
+    
+  </main>
+</article>
+</div><div class="preview-panel" id="BF" hidden><!-- Anki: Card B — Front Template. No Term or Audio on this side. -->
+
+<article class="qa-shell qa-front qa-application-card" lang="es">
+  <header class="qa-header">
+    <span class="qa-brand-icon"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+    <div class="qa-header-text">
+      <div class="qa-module">Test Design and Coverage</div>
+      <div class="qa-subcategory">Black-box testing</div>
+    </div>
+
+  </header>
+  <div class="qa-rule" aria-hidden="true"></div>
+  <main class="qa-front-content qa-application-content">
+    <div class="qa-eyebrow">TEST TECHNIQUE / CONCEPT</div>
+    <h1 class="qa-application-question">¿Qué técnica usa?</h1>
+    <div class="qa-accent" aria-hidden="true"></div>
+    <section class="qa-example qa-scenario">
+      <div class="qa-label qa-example-label"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 .8-1 1.5-1 2h-6c0-.5 0-1.2-1-2z"/></svg> ESCENARIO PRÁCTICO</div>
+      <div class="qa-copy">A partir de la descripción del objetivo de un actor al reservar un vuelo, QA prueba el flujo principal y las alternativas de pago o cancelación.</div>
+    </section>
+    <p class="qa-instruction">Identifica el concepto en inglés.</p>
+  </main>
+<button class="preview-reveal" onclick="changeSide('B')">Mostrar respuesta →</button></article>
+
+</div><div class="preview-panel" id="BB" hidden><!-- Anki: Card B — Back Template. No FrontSide: clean independent answer. -->
+<article class="qa-shell qa-back qa-application-card" lang="es">
+  <header class="qa-header">
+    <span class="qa-brand-icon"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+    <div class="qa-header-text">
+      <div class="qa-module">Test Design and Coverage</div>
+      <div class="qa-subcategory">Black-box testing</div>
+    </div>
+
+  </header>
+  <div class="qa-rule" aria-hidden="true"></div>
+  <main class="qa-back-content">
+    <div class="qa-title-row"><h1 class="qa-term" lang="en">Use Case Testing</h1><span class="qa-audio qa-audio-pending" role="img" aria-label="Pronunciación aún no disponible" title="Audio pendiente de añadir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5v13l10-6.5z" fill="currentColor"/></svg></span></div>
+    <div class="qa-translation">Pruebas de casos de uso</div>
+    <section class="qa-concept">
+      <div class="qa-label qa-concept-label">CONCEPTO</div>
+      <div class="qa-copy">Técnica de caja negra que deriva pruebas de los flujos de interacción entre actores y sistema descritos en casos de uso.</div>
+    </section>
+    <section class="qa-example">
+      <div class="qa-label qa-example-label"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 .8-1 1.5-1 2h-6c0-.5 0-1.2-1-2z"/></svg> ¿POR QUÉ ES CORRECTO?</div>
+      <div class="qa-copy">Los casos se derivan de flujos de interacción descritos, no de estados aislados.</div>
+    </section>
+    
+    <section class="qa-technical">
+      <div class="qa-label qa-concept-label"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M3 5c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2z"/></svg> TECHNICAL ENGLISH</div>
+      <div class="qa-copy" lang="en">A black-box technique deriving tests from interaction flows described in use cases.</div>
+    </section>
+    
+    
+    <section class="qa-simple">
+      <span class="qa-language-icon"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11M8 3v2M5 8c1 4 4 7 8 9M12 5c0 5-4 10-9 12M14 21l4-11 4 11m-7-3h6"/></svg></span>
+      <div class="qa-simple-content">
+        <div class="qa-label qa-english-label">SIMPLE ENGLISH</div>
+        <div class="qa-copy" lang="en">Testing different paths in a use case.</div>
+      </div>
+    </section>
+    
+  </main>
+</article>
+</div><p class="preview-note">Vista previa del concepto QA-071. El botón Mostrar respuesta de Anki es nativo. El icono Play atenuado indica que el audio está pendiente; se activará en Anki al añadir el MP3.</p><script>let type='A',side='F';function update(){for(const p of document.querySelectorAll('.preview-panel'))p.hidden=p.id!==type+side;for(const t of ['A','B'])document.getElementById('type'+t).setAttribute('aria-pressed',String(type===t));for(const s of ['F','B'])document.getElementById('side'+s).setAttribute('aria-pressed',String(side===s));}function changeType(t){type=t;side='F';update()}function changeSide(s){side=s;update()}</script></body></html>

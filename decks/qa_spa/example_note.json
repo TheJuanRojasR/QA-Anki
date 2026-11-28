@@ -1,0 +1,18 @@
+{
+  "ConceptID": "QA-071",
+  "Module": "Test Design and Coverage",
+  "Subcategory": "Black-box testing",
+  "Category": "TEST TECHNIQUE / CONCEPT",
+  "Term": "Use Case Testing",
+  "Translation": "Pruebas de casos de uso",
+  "ConceptQuestion": "¿En qué consiste este enfoque de prueba?",
+  "DefinitionES": "Técnica de caja negra que deriva pruebas de los flujos de interacción entre actores y sistema descritos en casos de uso.",
+  "Example": "Probar una compra exitosa, rechazada y cancelada.",
+  "ApplicationQuestion": "¿Qué técnica usa?",
+  "Scenario": "A partir de la descripción del objetivo de un actor al reservar un vuelo, QA prueba el flujo principal y las alternativas de pago o cancelación.",
+  "Explanation": "Los casos se derivan de flujos de interacción descritos, no de estados aislados.",
+  "TechnicalEnglish": "A black-box technique deriving tests from interaction flows described in use cases.",
+  "SimpleEnglish": "Testing different paths in a use case.",
+  "Audio": "",
+  "Priority": "P1"
+}

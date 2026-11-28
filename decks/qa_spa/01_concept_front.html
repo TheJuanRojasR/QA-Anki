@@ -1,0 +1,21 @@
+<!-- Anki: Card A — Front Template. Paste the entire file. -->
+{{#Term}}
+<article class="qa-shell qa-front qa-concept-card" lang="es">
+  <header class="qa-header">
+    <span class="qa-brand-icon"><svg class="qa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+    <div class="qa-header-text">
+      <div class="qa-module">{{Module}}</div>
+      {{#Subcategory}}<div class="qa-subcategory">{{Subcategory}}</div>{{/Subcategory}}{{^Subcategory}}<div class="qa-subcategory">QA study cards</div>{{/Subcategory}}
+    </div>
+
+  </header>
+  <div class="qa-rule" aria-hidden="true"></div>
+  <main class="qa-front-content">
+    <div class="qa-eyebrow">{{Category}}</div>
+    <div class="qa-title-row qa-title-centered"><h1 class="qa-term" lang="en">{{Term}}</h1>{{#Audio}}<span class="qa-audio" aria-label="Pronunciación en inglés">{{Audio}}</span>{{/Audio}}{{^Audio}}<span class="qa-audio qa-audio-pending" role="img" aria-label="Pronunciación aún no disponible" title="Audio pendiente de añadir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5v13l10-6.5z" fill="currentColor"/></svg></span>{{/Audio}}</div>
+    <div class="qa-accent" aria-hidden="true"></div>
+    <div class="qa-question">{{ConceptQuestion}}</div>
+    <p class="qa-instruction">Explícalo con tus propias palabras.</p>
+  </main>
+</article>
+{{/Term}}

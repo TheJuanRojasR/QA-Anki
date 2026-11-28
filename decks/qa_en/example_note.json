@@ -1,0 +1,20 @@
+{
+  "ConceptID": "QA-071",
+  "Module": "Test Design and Coverage",
+  "ApplicationModule": "Test Design and Coverage",
+  "Subcategory": "Black-box test design",
+  "Category": "TEST TECHNIQUE",
+  "Term": "Use Case Testing",
+  "ConceptQuestion": "What is Use Case Testing?",
+  "CoreConcept": "Designing tests from documented use cases, including the main and alternative interaction flows.",
+  "Example": "Test the main and alternative flows of a library-book borrowing use case.",
+  "ExampleHighlights": "<div class=\"qa-chip qa-chip-0\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"m8.5 12 2.5 2.5 4.5-5\"/></svg><span>Loan approved</span></div><div class=\"qa-chip qa-chip-1\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"m9 9 6 6m0-6-6 6\"/></svg><span>Limit reached</span></div><div class=\"qa-chip qa-chip-2\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"m6.5 6.5 11 11\"/></svg><span>Book unavailable</span></div>",
+  "ApplicationQuestion": "Which technique is this?",
+  "Scenario": "QA derives checkout cases from documented customer–system interactions, covering successful payment, decline, and cancellation.",
+  "ScenarioHighlights": "<div class=\"qa-chip qa-chip-0\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"m8.5 12 2.5 2.5 4.5-5\"/></svg><span>Payment successful</span></div><div class=\"qa-chip qa-chip-1\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"m9 9 6 6m0-6-6 6\"/></svg><span>Payment declined</span></div><div class=\"qa-chip qa-chip-2\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"m6.5 6.5 11 11\"/></svg><span>Order canceled</span></div>",
+  "Explanation": "Documented use-case flows are the basis for the tests.",
+  "TechnicalDefinition": "A black-box test technique in which test cases are derived from the behavior and interaction flows described by use cases.",
+  "KeyTakeaway": "Focus on actor goals and interaction flows, not internal code.",
+  "Audio": "",
+  "Priority": "P1"
+}
